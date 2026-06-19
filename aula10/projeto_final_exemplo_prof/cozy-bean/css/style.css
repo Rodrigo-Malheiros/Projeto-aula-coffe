@@ -193,7 +193,7 @@ body {
     color: white;
 }
 .footer-title{
-    color:var(--color-bg-beige);
+    color:white;
     font-family:"Playfair Display", serif
 }
 
@@ -219,6 +219,7 @@ body {
 .social a{
     color: #a65f2f;
 }
+
 
 .fade-in {
     opacity: 0;
@@ -252,9 +253,7 @@ body {
     .footer-links{
         padding: 0;
     }
-    .social{
-        justify-content: center;
-    }
+
 }
 @media (min-width: 768px){
     .footer .row>div:nth-child(3)
@@ -269,10 +268,10 @@ body {
         font-size: 1rem;
         font-weight: 700;
         margin: 1px;
-        color: var(--color-bg-beige);
+        color: white;
     }
     .footer-text{
-        color: rgba(255, 255, 255, 0.8);
+        color: white;
         line-height: 1.7em;
         margin-bottom: 0;
     }
@@ -281,9 +280,5 @@ body {
         padding: 0;
         margin: 0;
     }
-    
 
 }
-
-
-
