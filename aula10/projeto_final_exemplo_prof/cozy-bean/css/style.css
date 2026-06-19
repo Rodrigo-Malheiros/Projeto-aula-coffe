@@ -187,6 +187,10 @@ body {
 .footer-links a{
     color:white;
     text-decoration: none;
+    transition: color 0.3s ease;
+}
+.footer-links a:hover{
+    color: white;
 }
 .footer-title{
     color:var(--color-bg-beige);
@@ -277,6 +281,7 @@ body {
         padding: 0;
         margin: 0;
     }
+    
 
 }
 
