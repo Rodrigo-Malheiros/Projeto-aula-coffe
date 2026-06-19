@@ -9,7 +9,7 @@
     --color-text-dark: #2D1A12;
     --color-bg-cream: #f8e5ce;
     --color-bg-beige:#F2E3D5 ;
-    --color-bg-dark-footer: #180D08;
+    --color-bg-dark-footer: #3B2414;
 }
 
 body {
@@ -173,7 +173,7 @@ body {
 }
 
 .footer {
-    background: var(--footer);
+    background: var(--color-bg-dark-footer);
     color: #fff;
     padding: 80px 0;
 
@@ -185,12 +185,14 @@ body {
     color: white;
 }
 .footer-links a{
-    color: white;
+    color:white;
+    text-decoration: none;
 }
 .footer-title{
-    color: white;
+    color:var(--color-bg-beige);
     font-family:"Playfair Display", serif
 }
+
 .footer .container .row>div{
     min-width: 0;
     display: flex;
@@ -254,8 +256,28 @@ body {
     .footer .row>div:nth-child(3)
     .footer .row>div:nth-child(4){
         flex: 1 1 0;
-        flex
     }
+    .footer-brand{
+        font-family: 'Playfair Display'serif;
+        font-size: 1.6rem;
+    }
+    .footer-title{
+        font-size: 1rem;
+        font-weight: 700;
+        margin: 1px;
+        color: var(--color-bg-beige);
+    }
+    .footer-text{
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.7em;
+        margin-bottom: 0;
+    }
+    .footer-links{
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
 }
 
 
