@@ -1,0 +1,262 @@
+.playfair-display{
+  font-family: "Playfair Display", serif;
+  font-optical-sizing: auto;
+  font-weight: 400px ;
+  font-style: normal;
+}
+:root {
+    --color-primary-caramel: #C67A42;
+    --color-text-dark: #2D1A12;
+    --color-bg-cream: #f8e5ce;
+    --color-bg-beige:#F2E3D5 ;
+    --color-bg-dark-footer: #180D08;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--color-bg-cream);
+    color: var(--color-text-dark);
+}
+
+.logo{
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    text-decoration: none;
+}
+
+.logo-title{
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #FFFBE6;
+}
+
+.logo-subtitle{
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #FFFBE6;
+    letter-spacing: 2px;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.logo {
+    font-weight: 700;
+}
+
+.custom-navbar {
+    background-image: url(../img/navbar2.png);
+    background-size:cover;
+    background-position: center;
+    border: none;
+    background-repeat: no-repeat;
+}
+
+
+.hero-section {
+    height: 100vh;
+    background: url('../img/hero2k.png') center center/cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: #b36d19;
+    color: var(--color-text-dark);
+    background-image: url('../img/hero2k.png');
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+}
+
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    color: #F5EDD8;
+    font-size: 4rem;
+}
+
+.hero-content p {
+    color: #F5EDD8;
+}
+
+.btn-caramel {
+    background:#A87244;
+    color: var(--color-text-dark);
+    border: none;
+    font-family:Sans-serif ;
+    font-weight: bold;
+}
+#mesa{
+     background:#A87244;
+     color: var(--color-text-dark);
+     border: none;
+     font-family:Sans-serif ;
+     font-weight: bold;
+}
+#mesa:hover{
+    background: #a65f2f;
+    transform: translateY(-3px);
+}
+
+.btn-caramel:hover {
+    background: #A87244;
+    transform: translateY(-3px);
+}
+.btn-outline-light{
+    background:#A87244;
+    color: var(--color-text-dark);
+    border: none;
+    font-family:Sans-serif ;
+    font-weight: bold;
+}
+.btn-outline-light:hover {
+    background: #a65f2f;
+    transform: translateY(-3px);
+
+}
+
+.stats {
+    background: #fff;
+    padding: 60px 0;
+}
+
+.counter {
+    color: var(--color-primary-caramel);
+    font-size: 3rem;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 50px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    border-radius: 15px;
+    transition: .4s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.05);
+}
+
+.form-box {
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 600px;
+    margin: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
+}
+
+.form-box input {
+    margin-bottom: 15px;
+}
+
+.footer {
+    background: var(--footer);
+    color: #fff;
+    padding: 80px 0;
+
+}
+.section-title{
+    font-family:"Playfair Display", serif
+}
+.footer-bottom p{
+    color: white;
+}
+.footer-links a{
+    color: white;
+}
+.footer-title{
+    color: white;
+    font-family:"Playfair Display", serif
+}
+.footer .container .row>div{
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.footer .container .row>div:nth-child(2){
+    margin-right: 54px;
+}
+.footer .row{
+    display: flex;
+    flex-wrap: wrap;
+}
+
+
+.social i {
+    font-size: 1.5rem;
+    margin-right: 10px;
+    cursor: pointer;
+}
+.social a{
+    color: #a65f2f;
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1s;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width:767px){
+    .footer{
+        padding: 70 o 30px;
+    }
+    .footer .row{
+        justify-content: center;
+        text-align: center;
+    }
+
+    .footer .row>div{
+        align-items: center;
+        margin-right: 24px;
+    }
+
+    .footer .row>div:nth-child(2){
+        margin-right: 0;
+    }
+
+    .footer-links{
+        padding: 0;
+    }
+    .social{
+        justify-content: center;
+    }
+}
+@media (min-width: 768px){
+    .footer .row>div:nth-child(3)
+    .footer .row>div:nth-child(4){
+        flex: 1 1 0;
+        flex
+    }
+}
+
+
+
