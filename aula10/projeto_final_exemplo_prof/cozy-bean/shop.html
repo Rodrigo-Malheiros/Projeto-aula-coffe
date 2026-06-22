@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Cozy Bean — Loja</title>
+
+  <!-- Bootstrap CSS (usar mesma versão do projeto) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark custom-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <div>
+          <span class="logo-title">The Cozy BEAN</span><br>
+          <small class="logo-subtitle">artesanal coffe</small>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuShop">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuShop">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#delivery">Delivery</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+        </ul>
+
+        <div class="ms-3 d-flex align-items-center">
+          <button class="btn btn-outline-light cart-btn" id="openCartBtn" data-bs-toggle="modal" data-bs-target="#cartModal" aria-label="Abrir carrinho">
+            <i class="bi bi-cart3"></i>
+            <span id="cartCount" class="cart-badge">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  
+        <!-- Checkout Modal (opções de pagamento) -->
+        <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="checkoutModalLabel">Finalizar Pedido</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+              </div>
+              <div class="modal-body">
+                <div id="checkoutItems"></div>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <strong>Total:</strong>
+                  <div id="checkoutTotal">R$ 0,00</div>
+                </div>
+
+                <hr>
+                <h6>Escolha a forma de pagamento</h6>
+                <div class="mb-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="payCard" value="card" checked>
+                    <label class="form-check-label" for="payCard">Cartão de Crédito / Débito</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="payPix" value="pix">
+                    <label class="form-check-label" for="payPix">PIX</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="payBoleto" value="boleto">
+                    <label class="form-check-label" for="payBoleto">Boleto Bancário</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="payPaypal" value="paypal">
+                    <label class="form-check-label" for="payPaypal">PayPal</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="payCash" value="cash">
+                    <label class="form-check-label" for="payCash">Dinheiro (retirada)</label>
+                  </div>
+                </div>
+
+                <!-- Payment detail panels -->
+                <div id="paymentDetails">
+                  <div id="panel-card" class="payment-panel">
+                    <div class="mb-2">Preencha os dados do cartão (simulado):</div>
+                    <div class="row g-2">
+                      <div class="col-12"><input class="form-control" id="cardNumber" placeholder="Número do cartão"></div>
+                      <div class="col-6"><input class="form-control" id="cardName" placeholder="Nome no cartão"></div>
+                      <div class="col-3"><input class="form-control" id="cardExp" placeholder="MM/AA"></div>
+                      <div class="col-3"><input class="form-control" id="cardCvv" placeholder="CVV"></div>
+                    </div>
+                  </div>
+
+                  <div id="panel-pix" class="payment-panel" style="display:none;">
+                    <div class="mb-2">Chave PIX: <strong>contato@cozybean.com</strong></div>
+                    <small class="text-muted">Copie a chave e confirme o pagamento no seu app bancário.</small>
+                  </div>
+
+                  <div id="panel-boleto" class="payment-panel" style="display:none;">
+                    <div class="mb-2">Será gerado um boleto para pagamento. Válido por 3 dias.</div>
+                  </div>
+
+                  <div id="panel-paypal" class="payment-panel" style="display:none;">
+                    <div class="mb-2">Você será redirecionado ao PayPal para concluir o pagamento.</div>
+                  </div>
+
+                  <div id="panel-cash" class="payment-panel" style="display:none;">
+                    <div class="mb-2">Pagamento em dinheiro na retirada. Troco disponível.</div>
+                  </div>
+                </div>
+
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Voltar</button>
+                <button type="button" id="confirmPaymentBtn" class="btn btn-success">Confirmar Pagamento</button>
+              </div>
+            </div>
+          </div>
+        </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main id="shopPage" class="container">
+    <header class="shop-header">
+      <h1 class="section-title">Cardápio — Loja</h1>
+      <p class="lead">Selecione seus produtos favoritos. Preços aproximados baseados no mercado (ex.: valores tipo Starbucks).</p>
+    </header>
+
+    <section class="row g-4">
+      <!-- Produto 1 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card product-card">
+          <img src="img/galeria_8.jpg" class="card-img-top" alt="Latte" loading="lazy">
+          <div class="card-body">
+            <h5 class="product-title">Latte</h5>
+            <p class="product-desc">Café espresso com leite vaporizado. Doce na medida certa.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="product-price">R$ 12,00</div>
+              <button class="btn add-btn btn-sm" data-name="Latte" data-price="12.00" data-img="img/galeria_8.jpg">Adicionar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produto 2 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card product-card">
+          <img src="img/galeria_7.jpg" class="card-img-top" alt="Cappuccino" loading="lazy">
+          <div class="card-body">
+            <h5 class="product-title">Cappuccino</h5>
+            <p class="product-desc">Café espresso com espuma de leite e toque de cacau.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="product-price">R$ 13,50</div>
+              <button class="btn add-btn btn-sm" data-name="Cappuccino" data-price="13.50" data-img="img/galeria_7.jpg">Adicionar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produto 3 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card product-card">
+          <img src="img/galeria_6.jpg" class="card-img-top" alt="Mocha" loading="lazy">
+          <div class="card-body">
+            <h5 class="product-title">Mocha</h5>
+            <p class="product-desc">Mix de café e chocolate com chantilly opcional.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="product-price">R$ 14,00</div>
+              <button class="btn add-btn btn-sm" data-name="Mocha" data-price="14.00" data-img="img/galeria_6.jpg">Adicionar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produto 4 (reaproveitando imagens) -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card product-card">
+          <img src="img/galeria2.png" class="card-img-top" alt="Americano" loading="lazy">
+          <div class="card-body">
+            <h5 class="product-title">Americano</h5>
+            <p class="product-desc">Café espresso diluído em água, sabor limpo.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="product-price">R$ 8,00</div>
+              <button class="btn add-btn btn-sm" data-name="Americano" data-price="8.00" data-img="img/galeria2.png">Adicionar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produto 5 -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card product-card">
+          <img src="img/galeria3.png" class="card-img-top" alt="Croissant" loading="lazy">
+          <div class="card-body">
+            <h5 class="product-title">Croissant</h5>
+            <p class="product-desc">Massa folhada amanteigada, perfeito com café.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="product-price">R$ 9,50</div>
+              <button class="btn add-btn btn-sm" data-name="Croissant" data-price="9.50" data-img="img/galeria3.png">Adicionar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produto 6 (placeholder) -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card product-card">
+          <img src="img/galeria_8.jpg" class="card-img-top" alt="Scone" loading="lazy">
+          <div class="card-body">
+            <h5 class="product-title">Scone</h5>
+            <p class="product-desc">Scone amanteigado, acompanha geleia opcional.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="product-price">R$ 7,50</div>
+              <button class="btn add-btn btn-sm" data-name="Scone" data-price="7.50" data-img="img/galeria_8.jpg">Adicionar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Cart Modal -->
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="cartModalLabel">Seu Carrinho</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="cartItems" class="cart-list"></div>
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <strong>Total:</strong>
+            <div id="cartTotal">R$ 0,00</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continuar comprando</button>
+          <button type="button" id="checkoutBtn" class="btn btn-primary">Finalizar Compra</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Obrigatório: Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Tiny JS do carrinho (inline para facilitar revisão) -->
+  <script>
+    (function(){
+      const addButtons = document.querySelectorAll('.add-btn');
+      const cartCount = document.getElementById('cartCount');
+      const cartItemsEl = document.getElementById('cartItems');
+      const cartTotalEl = document.getElementById('cartTotal');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      let cart = [];
+
+      function formatBRL(value){
+        return 'R$ ' + Number(value).toFixed(2).replace('.',',');
+      }
+
+      function updateBadge(){
+        const qty = cart.reduce((s,i)=>s+i.qty,0);
+        cartCount.textContent = qty;
+      }
+
+      function renderCart(){
+        cartItemsEl.innerHTML = '';
+        if(cart.length===0){ cartItemsEl.innerHTML = '<p class="text-muted">Carrinho vazio</p>'; cartTotalEl.textContent = formatBRL(0); return; }
+        cart.forEach((item, idx)=>{
+          const div = document.createElement('div');
+          div.className = 'checkout-item';
+          div.innerHTML = `
+            <img src="${item.img}" alt="${item.name}">
+            <div class="meta">
+              <strong>${item.name}</strong>
+              <div class="text-muted">${formatBRL(item.price)} x ${item.qty}</div>
+            </div>
+            <div class="text-end">
+              <div>${formatBRL(item.price*item.qty)}</div>
+              <div class="mt-2">
+                <button class="btn btn-sm btn-outline-secondary me-1" data-action="dec" data-idx="${idx}">-</button>
+                <button class="btn btn-sm btn-outline-secondary" data-action="inc" data-idx="${idx}">+</button>
+              </div>
+            </div>
+          `;
+          cartItemsEl.appendChild(div);
+        });
+        const total = cart.reduce((s,i)=>s + i.price*i.qty,0);
+        cartTotalEl.textContent = formatBRL(total);
+      }
+
+      function addToCart(name, price, img){
+        const existing = cart.find(i=>i.name===name);
+        if(existing){ existing.qty += 1; } else { cart.push({name, price: Number(price), img, qty:1}); }
+        updateBadge(); renderCart();
+      }
+
+      addButtons.forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          addToCart(btn.dataset.name, btn.dataset.price, btn.dataset.img);
+          // open modal when item added
+          const myModal = new bootstrap.Modal(document.getElementById('cartModal'));
+          myModal.show();
+        });
+      });
+
+      // handle inc/dec
+      cartItemsEl.addEventListener('click', (e)=>{
+        const act = e.target.dataset.action;
+        const idx = e.target.dataset.idx;
+        if(!act) return;
+        if(act==='inc') cart[idx].qty++;
+        if(act==='dec') { cart[idx].qty--; if(cart[idx].qty<=0) cart.splice(idx,1); }
+        updateBadge(); renderCart();
+      });
+
+      // Abre o modal de checkout com opções de pagamento
+      checkoutBtn.addEventListener('click', ()=>{
+        if(cart.length===0){ alert('Carrinho vazio. Adicione algum produto.'); return; }
+        renderCheckout();
+        const checkoutModal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+        checkoutModal.show();
+      });
+
+      // Renderiza detalhes no modal de checkout
+      function renderCheckout(){
+        const checkoutItemsEl = document.getElementById('checkoutItems');
+        const checkoutTotalEl = document.getElementById('checkoutTotal');
+        checkoutItemsEl.innerHTML = '';
+        cart.forEach(item=>{
+          const row = document.createElement('div');
+          row.className = 'checkout-item';
+          row.innerHTML = `
+            <img src="${item.img}" alt="${item.name}">
+            <div class="meta">
+              <strong>${item.name}</strong>
+              <div class="text-muted">${formatBRL(item.price)} x ${item.qty}</div>
+            </div>
+            <div class="text-end">${formatBRL(item.price*item.qty)}</div>
+          `;
+          checkoutItemsEl.appendChild(row);
+        });
+        const total = cart.reduce((s,i)=>s + i.price*i.qty,0);
+        checkoutTotalEl.textContent = formatBRL(total);
+      }
+
+      // Lógica dos métodos de pagamento
+      const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+      const panels = {
+        card: document.getElementById('panel-card'),
+        pix: document.getElementById('panel-pix'),
+        boleto: document.getElementById('panel-boleto'),
+        paypal: document.getElementById('panel-paypal'),
+        cash: document.getElementById('panel-cash')
+      };
+
+      function showPanel(key){
+        Object.keys(panels).forEach(k=>{
+          panels[k].style.display = (k===key) ? '' : 'none';
+        });
+      }
+
+      paymentRadios.forEach(r=> r.addEventListener('change', (e)=> showPanel(e.target.value)));
+
+      // Confirmar pagamento (simulado)
+      document.getElementById('confirmPaymentBtn').addEventListener('click', ()=>{
+        if(cart.length===0){ alert('Carrinho vazio.'); return; }
+        const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+        const total = cart.reduce((s,i)=>s + i.price*i.qty,0);
+        // Mensagens por método
+        if(method==='card'){
+          // aqui poderíamos validar campos, mas é simulado
+          alert('Pagamento com cartão confirmado — Total: ' + formatBRL(total));
+        } else if(method==='pix'){
+          alert('Aguarde a confirmação do pagamento via PIX. Total: ' + formatBRL(total));
+        } else if(method==='boleto'){
+          alert('Boleto gerado — verifique seu e-mail. Total: ' + formatBRL(total));
+        } else if(method==='paypal'){
+          alert('Redirecionando para PayPal (simulado). Total: ' + formatBRL(total));
+        } else if(method==='cash'){
+          alert('Pedido pronto para retirada. Pague em dinheiro. Total: ' + formatBRL(total));
+        }
+
+        // Limpar carrinho e atualizar UI
+        cart = []; updateBadge(); renderCart();
+
+        // fechar modais (checkout + cart)
+        const coEl = document.getElementById('checkoutModal');
+        const coModal = bootstrap.Modal.getInstance(coEl);
+        if(coModal) coModal.hide();
+        const modalEl = document.getElementById('cartModal');
+        const modal = bootstrap.Modal.getInstance(modalEl);
+        if(modal) modal.hide();
+      });
+
+      // init
+      updateBadge(); renderCart();
+    })();
+  </script>
+
+</body>
+</html>

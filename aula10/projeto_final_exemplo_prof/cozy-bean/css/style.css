@@ -282,3 +282,183 @@ body {
     }
 
 }
+
+/* ===== Loja / Shop Page (escopo local) ===== */
+#shopPage {
+    padding: 80px 0 120px;
+}
+
+.shop-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.product-card {
+    border: none;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,.12); }
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: .5rem;
+}
+
+.product-title { font-weight: 600; margin-bottom: .25rem; }
+.product-desc { font-size: .9rem; color: #5a4a3f; margin-bottom: .5rem; }
+.product-price { font-weight: 700; color: var(--color-primary-caramel); font-size: 1.05rem; }
+
+.add-btn { background: var(--color-primary-caramel); color: var(--color-text-dark); border: none; }
+.add-btn:hover { background: #a65f2f; color: #fff; }
+
+.cart-btn { position: relative; }
+.cart-badge {
+    position: absolute; top: -6px; right: -8px; background: #ff5a5f; color: white;
+    font-size: .75rem; padding: 2px 6px; border-radius: 999px;
+}
+
+.cart-list { max-height: 320px; overflow:auto; }
+
+/* Checkout modal summary */
+.checkout-item { display:flex; gap:12px; align-items:center; padding:8px 0; border-bottom:1px solid rgba(0,0,0,.04); }
+.checkout-item img { width:56px; height:44px; object-fit:cover; border-radius:6px; }
+.checkout-item .meta { flex:1; }
+
+/* Responsividade específica para loja */
+@media (max-width: 767px) {
+    .product-card img { height: 160px; }
+    .product-price { font-size: 1rem; }
+}
+
+
+/* ===== Scoped: Carousel images responsive + hover effect (aplica só ao #carouselCafe) ===== */
+#carouselCafe .carousel-item img {
+    width: 100%;            /* ocupa a largura disponível */
+    max-width: 900px;       /* evita imagens muito largas em telas grandes */
+    height: auto;           /* mantém proporção natural por padrão */
+    max-height: 420px;      /* limita altura em desktop para consistência */
+    object-fit: cover;      /* preenche o container sem distorcer */
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
+}
+
+/* Hover / foco: leve movimento e sombra — escopo limitado ao carousel */
+#carouselCafe .carousel-item:hover img,
+#carouselCafe .carousel-item img:hover,
+#carouselCafe .carousel-item:focus-within img {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+}
+
+/* Telas médias */
+@media (max-width: 991px) {
+    #carouselCafe .carousel-item img {
+        max-height: 320px;
+    }
+}
+
+/* Telas pequenas: permitir altura natural e reduzir largura para evitar overflow */
+@media (max-width: 575px) {
+    #carouselCafe .carousel-item img {
+        max-height: none;
+        width: 92%;
+        height: auto;
+    }
+    #carouselCafe .carousel-caption {
+        position: static;
+        margin-top: .5rem;
+        background: rgba(0,0,0,0.22);
+        display: inline-block;
+        padding: .35rem .6rem;
+        border-radius: .25rem;
+    }
+}
+
+/* Peq. ajuste de legibilidade para a legenda */
+#carouselCafe .carousel-caption p { margin: 0; font-size: .95rem; }
+
+/* ===== Reservas Page (escopo local) ===== */
+#reservePage { padding: 80px 0 120px; }
+
+.reserve-header { text-align:center; margin-bottom:32px; }
+
+.reserve-form {
+    background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+.reserve-form .form-label { font-weight:600; }
+
+.preorder-grid { margin-top: 28px; }
+.preorder-card { border: none; transition: transform .25s ease, box-shadow .25s ease; }
+.preorder-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,.12); }
+.preorder-card img { width:100%; height:180px; object-fit:cover; border-radius:.5rem; }
+
+.reserve-actions { margin-top: 18px; }
+
+/* ===== Delivery Page (escopo local) ===== */
+#deliveryPage { padding: 60px 0 100px; }
+
+.delivery-card { border: none; transition: transform .25s ease, box-shadow .25s ease; }
+.delivery-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,.10); }
+.delivery-card img { width: 100%; height: 200px; object-fit: cover; border-radius: .5rem; }
+
+.delivery-form input, .delivery-form select { border-radius: 8px; }
+.delivery-form .btn { margin-top: 6px; }
+
+.sticky-top { z-index: 8; }
+
+/* Smaller screens: adjust sidebar below content */
+@media (max-width: 991px){
+    #deliveryPage .sticky-top { position: static !important; top: auto !important; }
+    .delivery-card img { height: 160px; }
+}
+
+/* Make sure delivery uses project color variables */
+.delivery-form h6 { color: var(--color-text-dark); }
+.product-price { color: var(--color-primary-caramel); font-weight: 700; }
+
+/* ===== FAQ Page (escopo local) ===== */
+.faq-page { padding: 60px 0; }
+.faq-accordion .accordion-button { color: var(--color-text-dark); }
+.faq-aside img { width: 100%; height: auto; object-fit: cover; border-radius: .5rem; }
+.faq-aside .btn-caramel { width: 100%; }
+
+@media (max-width: 767px){
+    .faq-aside { text-align: center; }
+}
+
+
+/* small components */
+.badge-small { font-size:.75rem; padding:4px 8px; border-radius:999px; }
+
+@media (max-width:767px){
+    .preorder-card img { height:140px; }
+}
+
+/* ===== Galeria Page (escopo local) ===== */
+.gallery-page { padding: 80px 0 120px; }
+.gallery-grid-main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+.gallery-card { overflow: hidden; border-radius: 12px; position: relative; }
+.gallery-card img { width:100%; height: 220px; object-fit: cover; display:block; transition: transform .35s ease; }
+.gallery-card:hover img { transform: scale(1.04) translateY(-6px); }
+.gallery-overlay { position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:center; padding:12px; background: linear-gradient(0deg, rgba(0,0,0,.45), transparent); opacity:0; transition: opacity .2s ease; }
+.gallery-card:hover .gallery-overlay { opacity:1; }
+.gallery-caption { color:#fff; font-weight:600; text-shadow: 0 4px 12px rgba(0,0,0,.45); }
+
+/* Lightbox simple */
+.lightbox { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background: rgba(0,0,0,0.85); z-index:1055; padding:20px; }
+.lightbox img { max-width: 95%; max-height: 85%; border-radius: 8px; }
+.lightbox .close { position:absolute; top:18px; right:22px; color:#fff; background: transparent; border: none; font-size:1.6rem; }
+
+@media (max-width: 767px) {
+    .gallery-card img { height:160px; }
+}
+

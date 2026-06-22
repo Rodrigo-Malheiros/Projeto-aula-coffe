@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Cozy Bean — Galeria</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark custom-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <div>
+          <span class="logo-title">The Cozy BEAN</span><br>
+          <small class="logo-subtitle">artesanal coffe</small>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuGallery">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuGallery">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#delivery">Delivery</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+          <!-- Loja removida nesta página por solicitação -->
+          <li class="nav-item"><a class="nav-link active" href="#">Galeria</a></li>
+        </ul>
+
+        <div class="ms-3 d-flex align-items-center">
+          <button class="btn btn-outline-light cart-btn" id="openCartBtn" data-bs-toggle="modal" data-bs-target="#cartModal" aria-label="Abrir carrinho">
+            <i class="bi bi-cart3"></i>
+            <span id="cartCount" class="cart-badge">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container gallery-page">
+    <header class="text-center mb-4">
+      <h1 class="section-title">Galeria Instagramável</h1>
+      <p class="lead">Fotos da nossa cafeteria e produtos. Clique para ampliar ou adicione ao carrinho.</p>
+    </header>
+
+    <section class="gallery-grid-main">
+      <!-- grid of images (use images from img folder) -->
+      <div class="gallery-card">
+        <img src="img/galeria_8.jpg" alt="Galeria 8" loading="lazy" data-name="Latte" data-price="12.00">
+        <div class="gallery-overlay">
+          <div class="d-flex w-100 justify-content-between align-items-center px-3">
+            <div class="gallery-caption">Latte — R$12,00</div>
+            <a class="btn btn-sm btn-primary buy-now" href="shop.html?name=Latte&price=12.00&img=img/galeria_8.jpg">Comprar agora</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img src="img/galeria_7.jpg" alt="Galeria 7" loading="lazy" data-name="Cappuccino" data-price="13.50">
+        <div class="gallery-overlay">
+          <div class="d-flex w-100 justify-content-between align-items-center px-3">
+            <div class="gallery-caption">Cappuccino — R$13,50</div>
+            <a class="btn btn-sm btn-primary buy-now" href="shop.html?name=Cappuccino&price=13.50&img=img/galeria_7.jpg">Comprar agora</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img src="img/galeria_6.jpg" alt="Galeria 6" loading="lazy" data-name="Mocha" data-price="14.00">
+        <div class="gallery-overlay">
+          <div class="d-flex w-100 justify-content-between align-items-center px-3">
+            <div class="gallery-caption">Mocha — R$14,00</div>
+            <a class="btn btn-sm btn-primary buy-now" href="shop.html?name=Mocha&price=14.00&img=img/galeria_6.jpg">Comprar agora</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img src="img/galeria2.png" alt="Galeria 2" loading="lazy" data-name="Americano" data-price="8.00">
+        <div class="gallery-overlay">
+          <div class="d-flex w-100 justify-content-between align-items-center px-3">
+            <div class="gallery-caption">Americano — R$8,00</div>
+            <a class="btn btn-sm btn-primary buy-now" href="shop.html?name=Americano&price=8.00&img=img/galeria2.png">Comprar agora</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img src="img/galeria3.png" alt="Galeria 3" loading="lazy" data-name="Croissant" data-price="9.50">
+        <div class="gallery-overlay">
+          <div class="d-flex w-100 justify-content-between align-items-center px-3">
+            <div class="gallery-caption">Croissant — R$9,50</div>
+            <a class="btn btn-sm btn-primary buy-now" href="shop.html?name=Croissant&price=9.50&img=img/galeria3.png">Comprar agora</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img src="img/galeria_8.jpg" alt="Galeria extra" loading="lazy" data-name="Scone" data-price="7.50">
+        <div class="gallery-overlay">
+          <div class="d-flex w-100 justify-content-between align-items-center px-3">
+            <div class="gallery-caption">Scone — R$7,50</div>
+            <a class="btn btn-sm btn-primary buy-now" href="shop.html?name=Scone&price=7.50&img=img/galeria_8.jpg">Comprar agora</a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Cart Modal -->
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="cartModalLabel">Seu Carrinho</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="cartItems" class="cart-list"></div>
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <strong>Total:</strong>
+            <div id="cartTotal">R$ 0,00</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continuar navegando</button>
+          <button type="button" id="checkoutBtn" class="btn btn-primary">Finalizar Compra</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="checkoutModalLabel">Finalizar Compra</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="checkoutItems"></div>
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <strong>Total:</strong>
+            <div id="checkoutTotal">R$ 0,00</div>
+          </div>
+
+          <hr>
+          <h6>Forma de pagamento</h6>
+          <div class="mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="paymentMethod" id="payCard" value="card" checked>
+              <label class="form-check-label" for="payCard">Cartão de Crédito / Débito</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="paymentMethod" id="payPix" value="pix">
+              <label class="form-check-label" for="payPix">PIX</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="paymentMethod" id="payBoleto" value="boleto">
+              <label class="form-check-label" for="payBoleto">Boleto</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="paymentMethod" id="payCash" value="cash">
+              <label class="form-check-label" for="payCash">Dinheiro (retirada)</label>
+            </div>
+          </div>
+
+          <div id="paymentDetails">
+            <div id="panel-card" class="payment-panel">
+              <div class="mb-2">Dados do cartão (simulado):</div>
+              <div class="row g-2">
+                <div class="col-12"><input class="form-control" id="cardNumber" placeholder="Número do cartão"></div>
+                <div class="col-6"><input class="form-control" id="cardName" placeholder="Nome no cartão"></div>
+                <div class="col-3"><input class="form-control" id="cardExp" placeholder="MM/AA"></div>
+                <div class="col-3"><input class="form-control" id="cardCvv" placeholder="CVV"></div>
+              </div>
+            </div>
+            <div id="panel-pix" class="payment-panel" style="display:none;">
+              <div class="mb-2">Chave PIX: <strong>contato@cozybean.com</strong></div>
+            </div>
+            <div id="panel-boleto" class="payment-panel" style="display:none;">
+              <div class="mb-2">Será gerado um boleto de pagamento.</div>
+            </div>
+            <div id="panel-cash" class="payment-panel" style="display:none;">
+              <div class="mb-2">Pagamento em dinheiro na retirada.</div>
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Voltar</button>
+          <button type="button" id="confirmPaymentBtn" class="btn btn-success">Confirmar Pagamento</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox container (hidden by default) -->
+  <div id="lightbox" style="display:none;" class="lightbox" role="dialog" aria-hidden="true">
+    <button class="close" id="lbClose">&times;</button>
+    <img id="lbImg" src="" alt="">
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+  (function(){
+    // Cart logic (same pattern as shop)
+    const addButtons = document.querySelectorAll('.add-btn');
+    const cartCount = document.getElementById('cartCount');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    let cart = [];
+    function formatBRL(v){ return 'R$ ' + Number(v).toFixed(2).replace('.',','); }
+    function updateBadge(){ const qty = cart.reduce((s,i)=>s+i.qty,0); cartCount.textContent = qty; }
+    function renderCart(){ cartItemsEl.innerHTML=''; if(cart.length===0){ cartItemsEl.innerHTML='<p class="text-muted">Carrinho vazio</p>'; cartTotalEl.textContent=formatBRL(0); return; } cart.forEach((item, idx)=>{ const div=document.createElement('div'); div.className='checkout-item'; div.innerHTML=`<img src="${item.img}" alt="${item.name}"><div class="meta"><strong>${item.name}</strong><div class="text-muted">${formatBRL(item.price)} x ${item.qty}</div></div><div class="text-end"><div>${formatBRL(item.price*item.qty)}</div><div class="mt-2"><button class="btn btn-sm btn-outline-secondary me-1" data-action="dec" data-idx="${idx}">-</button><button class="btn btn-sm btn-outline-secondary" data-action="inc" data-idx="${idx}">+</button></div></div>`; cartItemsEl.appendChild(div); }); const total = cart.reduce((s,i)=>s + i.price*i.qty,0); cartTotalEl.textContent = formatBRL(total); }
+    function addToCart(name, price, img){ const existing = cart.find(i=>i.name===name); if(existing){ existing.qty +=1; } else { cart.push({name, price: Number(price), img, qty:1}); } updateBadge(); renderCart(); }
+    addButtons.forEach(btn=> btn.addEventListener('click', ()=>{ addToCart(btn.dataset.name, btn.dataset.price, btn.dataset.img); const myModal = new bootstrap.Modal(document.getElementById('cartModal')); myModal.show(); }));
+    cartItemsEl.addEventListener('click', (e)=>{ const act = e.target.dataset.action; const idx = e.target.dataset.idx; if(!act) return; if(act==='inc') cart[idx].qty++; if(act==='dec') { cart[idx].qty--; if(cart[idx].qty<=0) cart.splice(idx,1); } updateBadge(); renderCart(); });
+
+    // Checkout flow
+    function renderCheckout(){ const checkoutItemsEl = document.getElementById('checkoutItems'); const checkoutTotalEl = document.getElementById('checkoutTotal'); checkoutItemsEl.innerHTML=''; cart.forEach(item=>{ const row=document.createElement('div'); row.className='checkout-item'; row.innerHTML=`<img src="${item.img}" alt="${item.name}"><div class="meta"><strong>${item.name}</strong><div class="text-muted">${formatBRL(item.price)} x ${item.qty}</div></div><div class="text-end">${formatBRL(item.price*item.qty)}</div>`; checkoutItemsEl.appendChild(row); }); const total = cart.reduce((s,i)=>s + i.price*i.qty,0); checkoutTotalEl.textContent = formatBRL(total); }
+    checkoutBtn.addEventListener('click', ()=>{ if(cart.length===0){ alert('Carrinho vazio. Adicione produtos antes de finalizar.'); return; } renderCheckout(); const checkoutModal = new bootstrap.Modal(document.getElementById('checkoutModal')); checkoutModal.show(); });
+
+    // payment panels
+    const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+    const panels = { card: document.getElementById('panel-card'), pix: document.getElementById('panel-pix'), boleto: document.getElementById('panel-boleto'), cash: document.getElementById('panel-cash') };
+    function showPanel(key){ Object.keys(panels).forEach(k=>{ panels[k].style.display = (k===key)?'':'none'; }); }
+    paymentRadios.forEach(r=> r.addEventListener('change', (e)=> showPanel(e.target.value)));
+
+    document.getElementById('confirmPaymentBtn').addEventListener('click', ()=>{
+      if(cart.length===0){ alert('Carrinho vazio.'); return; }
+      const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const total = cart.reduce((s,i)=>s + i.price*i.qty,0);
+      alert('Pagamento simulado: ' + method.toUpperCase() + '\nTotal: ' + formatBRL(total));
+      cart = []; updateBadge(); renderCart();
+      const coEl = document.getElementById('checkoutModal'); const coModal = bootstrap.Modal.getInstance(coEl); if(coModal) coModal.hide();
+    });
+
+    // Lightbox handling
+    const lb = document.getElementById('lightbox'); const lbImg = document.getElementById('lbImg'); const lbClose = document.getElementById('lbClose');
+    document.querySelectorAll('.gallery-card img').forEach(img=>{
+      img.addEventListener('click', ()=>{
+        lbImg.src = img.src; lbImg.alt = img.alt; lb.style.display = 'flex'; lb.setAttribute('aria-hidden','false');
+      });
+    });
+    lbClose.addEventListener('click', ()=>{ lb.style.display='none'; lb.setAttribute('aria-hidden','true'); lbImg.src=''; });
+    lb.addEventListener('click', (e)=>{ if(e.target === lb) { lb.style.display='none'; lb.setAttribute('aria-hidden','true'); lbImg.src=''; } });
+
+    // init
+    updateBadge(); renderCart();
+  })();
+  </script>
+</body>
+</html>
